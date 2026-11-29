@@ -137,21 +137,22 @@ body.header-hidden-on-scroll .site-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
   padding: 1rem 1.5rem;
 }
 
 .logo {
   font-family: var(--font-heading);
-  font-size: 2.4rem;
+  font-size: clamp(1.5rem, 2.85vw, 2.4rem);
   font-weight: 700;
   letter-spacing: 0.01em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
   display: block;
 }
 
 .logo-line {
   display: block;
-  line-height: 1.05;
-  white-space: nowrap;
 }
 
 .logo-stack {
@@ -159,6 +160,7 @@ body.header-hidden-on-scroll .site-header {
   flex-direction: column;
   align-items: flex-start;
   gap: 0.25rem;
+  min-width: 0;
 }
 
 .logo-tagline {
@@ -172,6 +174,7 @@ body.header-hidden-on-scroll .site-header {
 
 .site-nav {
   display: flex;
+  flex-shrink: 0;
   gap: 1.2rem;
   align-items: center;
   font-weight: 600;
@@ -201,10 +204,11 @@ body.header-hidden-on-scroll .site-header {
 
 .nav-toggle {
   display: none;
+  flex-shrink: 0;
   background: var(--color-sand);
   border: none;
   border-radius: 999px;
-  padding: 0.6rem 1rem;
+  padding: 0.6rem clamp(0.8rem, 3.7vw, 1rem);
   font-weight: 600;
   cursor: pointer;
 }
@@ -1741,6 +1745,37 @@ body.page-immersive {
   font-weight: 600;
 }
 
+@media (width > 860px) {
+  .logo-stack {
+    flex: 1;
+    container: header-title / inline-size;
+  }
+
+  .logo {
+    font-size: clamp(1.5rem, 7cqi, 2.4rem);
+  }
+
+  @container header-title (min-width: 64rem) {
+    .logo {
+      font-size: clamp(2.4rem, 3.75cqi, 4.5rem);
+    }
+
+    .logo-line {
+      display: inline;
+    }
+  }
+}
+
+@media (860px < width < 64rem) {
+  .site-nav {
+    column-gap: clamp(0.4rem, 8vw - 3.9rem, 1.2rem);
+  }
+
+  .site-nav a {
+    padding-inline: clamp(0.4rem, 2vw - 0.7rem, 0.6rem);
+  }
+}
+
 @media (max-width: 860px) {
   .site-nav {
     position: absolute;
@@ -1812,6 +1847,7 @@ body.page-immersive {
 
 @media (max-width: 720px) {
   .header-inner {
+    gap: 0.25rem;
     padding: 0.75rem 1rem;
   }
   .reveal {
@@ -1846,7 +1882,7 @@ body.page-immersive {
   }
 
   .logo {
-    font-size: clamp(1.2rem, 3.6vw + 0.5rem, 1.55rem);
+    font-size: clamp(1rem, 6.5vw - 0.3rem, 1.55rem);
   }
 
   .logo-tagline {
@@ -2061,7 +2097,7 @@ body.page-immersive {
   }
 
   .logo {
-    font-size: clamp(1.15rem, 3.4vw + 0.4rem, 1.45rem);
+    font-size: clamp(1rem, min(5vw, 3.4vw + 0.4rem), 1.45rem);
   }
 
   .logo-stack {
@@ -2073,7 +2109,7 @@ body.page-immersive {
   }
 
   .nav-toggle {
-    padding: 0.45rem 0.8rem;
+    padding: 0.45rem 0.75rem;
     font-size: 0.85rem;
   }
 
@@ -2101,6 +2137,33 @@ body.page-immersive {
 
   .footer-verse {
     display: none;
+  }
+}
+
+@media (width > 860px) and (max-height: 600px) {
+  body.home-screen {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-screen .site-header {
+    position: relative;
+    flex: none;
+  }
+
+  .home-screen .home-main {
+    flex: 1;
+    min-height: 0;
+    justify-content: safe center;
+    padding-block: 1rem;
+  }
+
+  .home-screen .home-verse {
+    font-size: clamp(1.25rem, 10vh - 0.75rem, 2.8rem);
+  }
+
+  .home-screen .home-identity {
+    margin-bottom: 0;
   }
 }
 
